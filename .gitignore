@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# .NET build output
+bin/
+obj/
+publish/
+*.user
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+build/
+*.spec
+
+# Logs
+logs/*.log
+
+# Template data (user-specific)
+templates/
+
+# PyInstaller output (binary, not source)
+python/dist/
+python/build/

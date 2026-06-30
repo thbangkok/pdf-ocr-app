@@ -1,0 +1,90 @@
+<Page x:Class="PdfOcrApp.Gui.Views.TemplateManagerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Templates">
+
+  <Grid Margin="12">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="320"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Left: template list -->
+    <DockPanel Grid.Column="0">
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+        <Button Content="New Template" Click="New_Click" Width="120"/>
+        <Button Content="Delete" Click="Delete_Click" Width="80"/>
+      </StackPanel>
+      <ListBox x:Name="TemplateList" SelectionChanged="TemplateList_SelectionChanged"
+               DisplayMemberPath="Name"/>
+    </DockPanel>
+
+    <!-- Right: template details -->
+    <ScrollViewer Grid.Column="1" Margin="12,0,0,0">
+      <StackPanel x:Name="DetailPanel" IsEnabled="False">
+
+        <TextBlock Text="Name" FontWeight="Bold"/>
+        <TextBox x:Name="NameBox" TextChanged="Detail_Changed"/>
+
+        <TextBlock Text="Detection Method" FontWeight="Bold" Margin="0,8,0,0"/>
+        <ComboBox x:Name="MethodCombo" SelectionChanged="Method_Changed">
+          <ComboBoxItem Content="Signature" Tag="Signature"/>
+          <ComboBoxItem Content="Layout" Tag="Layout"/>
+          <ComboBoxItem Content="Both" Tag="Both"/>
+        </ComboBox>
+
+        <!-- Signature section -->
+        <GroupBox x:Name="SignatureGroup" Header="Signature" Margin="0,8,0,0">
+          <StackPanel>
+            <TextBlock Text="Signature text to find:"/>
+            <TextBox x:Name="SigTextBox" TextChanged="Detail_Changed"/>
+            <TextBlock Text="Zone (X Y W H, values 0–1):" Margin="0,4,0,0"/>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/>
+              </Grid.ColumnDefinitions>
+              <TextBox x:Name="SigX" Grid.Column="0" TextChanged="Detail_Changed"/>
+              <TextBox x:Name="SigY" Grid.Column="1" TextChanged="Detail_Changed"/>
+              <TextBox x:Name="SigW" Grid.Column="2" TextChanged="Detail_Changed"/>
+              <TextBox x:Name="SigH" Grid.Column="3" TextChanged="Detail_Changed"/>
+            </Grid>
+            <TextBlock Text="Min confidence (0–1):"/>
+            <TextBox x:Name="SigMinConf" Text="0.8" TextChanged="Detail_Changed"/>
+          </StackPanel>
+        </GroupBox>
+
+        <!-- Layout fingerprint section -->
+        <GroupBox x:Name="LayoutGroup" Header="Layout Fingerprint" Margin="0,8,0,0">
+          <StackPanel>
+            <TextBlock x:Name="FingerprintStatus" Text="No fingerprint yet." Foreground="Gray"/>
+            <Button Content="Build / Update Fingerprint" Click="BuildFingerprint_Click" Margin="0,4,0,0"/>
+            <ListBox x:Name="SampleList" Height="100" Margin="0,4,0,0"
+                     DisplayMemberPath="." SelectionMode="Multiple"/>
+            <Button Content="Remove Selected Samples" Click="RemoveSamples_Click" Margin="0,4,0,0"/>
+          </StackPanel>
+        </GroupBox>
+
+        <!-- Fields -->
+        <GroupBox Header="Fields" Margin="0,8,0,0">
+          <StackPanel>
+            <DataGrid x:Name="FieldsGrid" AutoGenerateColumns="False" CanUserAddRows="True"
+                      CanUserDeleteRows="True" Height="200">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Field Name" Binding="{Binding Name}" Width="150"/>
+                <DataGridTextColumn Header="X" Binding="{Binding Zone.X}" Width="55"/>
+                <DataGridTextColumn Header="Y" Binding="{Binding Zone.Y}" Width="55"/>
+                <DataGridTextColumn Header="W" Binding="{Binding Zone.W}" Width="55"/>
+                <DataGridTextColumn Header="H" Binding="{Binding Zone.H}" Width="55"/>
+                <DataGridTextColumn Header="Regex (optional)" Binding="{Binding ValidationRegex}" Width="*"/>
+                <DataGridCheckBoxColumn Header="Req." Binding="{Binding Required}" Width="45"/>
+              </DataGrid.Columns>
+            </DataGrid>
+            <Button Content="Open Zone Designer" Click="OpenDesigner_Click" Margin="0,4,0,0"/>
+          </StackPanel>
+        </GroupBox>
+
+        <Button Content="Save Template" Click="Save_Click" Margin="0,12,0,0" FontWeight="Bold"/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Page>

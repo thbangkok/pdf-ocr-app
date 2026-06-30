@@ -1,0 +1,27 @@
+<Page x:Class="PdfOcrApp.Gui.Views.ResultsViewerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Results">
+
+  <Grid Margin="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <DockPanel Grid.Row="0" Margin="0,0,0,8">
+      <Button DockPanel.Dock="Right" Content="Open CSV" Click="OpenCsv_Click" Width="90"/>
+      <TextBox x:Name="CsvPathBox" IsReadOnly="True" VerticalAlignment="Center"/>
+    </DockPanel>
+
+    <DataGrid Grid.Row="1" x:Name="ResultsGrid"
+              AutoGenerateColumns="True"
+              IsReadOnly="True"
+              CanUserSortColumns="True"
+              GridLinesVisibility="Horizontal"
+              AlternatingRowBackground="#F5F5F5"/>
+
+    <TextBlock Grid.Row="2" x:Name="SummaryText" Margin="0,4,0,0" Foreground="Gray"/>
+  </Grid>
+</Page>

@@ -1,0 +1,43 @@
+<Window x:Class="PdfOcrApp.Gui.Views.TemplateDesignerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Zone Designer" Height="750" Width="1200"
+        WindowStartupLocation="CenterOwner">
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="260"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Left panel: field list + controls -->
+    <DockPanel Grid.Column="0" Margin="8">
+      <TextBlock DockPanel.Dock="Top" Text="Fields" FontWeight="Bold" Margin="0,0,0,4"/>
+
+      <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+        <Button Content="Load PDF Preview" Click="LoadPdf_Click"/>
+        <TextBlock Text="Draw mode: drag on the PDF to create a zone." TextWrapping="Wrap"
+                   Foreground="Gray" Margin="0,4,0,0" FontSize="11"/>
+        <Separator Margin="0,8"/>
+        <Button Content="OK — Save Zones" Click="Ok_Click" FontWeight="Bold"/>
+        <Button Content="Cancel" Click="Cancel_Click" Margin="0,4,0,0"/>
+      </StackPanel>
+
+      <ListBox x:Name="FieldList" SelectionChanged="FieldList_SelectionChanged"
+               DisplayMemberPath="Name" Margin="0,0,0,8"/>
+    </DockPanel>
+
+    <!-- Right panel: PDF canvas -->
+    <Border Grid.Column="1" BorderBrush="#CCC" BorderThickness="1" Margin="4">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Canvas x:Name="PdfCanvas"
+                MouseLeftButtonDown="Canvas_MouseDown"
+                MouseMove="Canvas_MouseMove"
+                MouseLeftButtonUp="Canvas_MouseUp"
+                Cursor="Cross">
+          <Image x:Name="PdfImage" Stretch="None"/>
+        </Canvas>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Window>
